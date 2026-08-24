@@ -1,0 +1,186 @@
+import { motion } from 'framer-motion'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent as REMouseEvent,
+  type PointerEvent as REPointerEvent,
+} from 'react'
+import { APP_COLORS, APP_ICONS } from './appIcons'
+import { APPS, type OsWindow } from './types'
+import { useOs } from './OsContext'
+import { Surface } from './surfaces/Surface'
+
+function stageRect() {
+  const el = document.querySelector('.desktop-stage')
+  return el?.getBoundingClientRect() ?? new DOMRect(0, 0, window.innerWidth, window.innerHeight)
+}
+
+export function WindowFrame({ win }: { win: OsWindow }) {
+  const { focus, close, minimize, move, resize, windows } = useOs()
+  const meta = APPS[win.appId]
+  const Icon = APP_ICONS[win.appId]
+  const focused = Math.max(...windows.map((w) => w.z)) === win.z
+  const drag = useRef<{ ox: number; oy: number } | null>(null)
+  const resizing = useRef<{ ox: number; oy: number; w: number; h: number } | null>(
+    null,
+  )
+  const [dragging, setDragging] = useState(false)
+  const [saved, setSaved] = useState<{
+    x: number
+    y: number
+    w: number
+    h: number
+  } | null>(null)
+  const maximized = saved !== null
+
+  useEffect(() => {
+    function onMove(e: PointerEvent) {
+      if (drag.current) {
+        const stage = stageRect()
+        const nx = e.clientX - stage.left - drag.current.ox
+        const ny = e.clientY - stage.top - drag.current.oy
+        move(win.instanceId, nx, Math.max(0, ny))
+      }
+      if (resizing.current) {
+        const nw = resizing.current.w + (e.clientX - resizing.current.ox)
+        const nh = resizing.current.h + (e.clientY - resizing.current.oy)
+        resize(win.instanceId, nw, nh)
+      }
+    }
+    function onUp() {
+      drag.current = null
+      resizing.current = null
+      setDragging(false)
+    }
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerup', onUp)
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+    }
+  }, [move, resize, win.instanceId])
+
+  function startDrag(e: REPointerEvent) {
+    if ((e.target as HTMLElement).closest('.os-traffic')) return
+    focus(win.instanceId)
+    const stage = stageRect()
+    drag.current = {
+      ox: e.clientX - stage.left - win.x,
+      oy: e.clientY - stage.top - win.y,
+    }
+    setDragging(true)
+  }
+
+  function startResize(e: REPointerEvent) {
+    e.stopPropagation()
+    focus(win.instanceId)
+    resizing.current = {
+      ox: e.clientX,
+      oy: e.clientY,
+      w: win.w,
+      h: win.h,
+    }
+  }
+
+  function stopChromePointer(e: REPointerEvent) {
+    e.stopPropagation()
+    focus(win.instanceId)
+  }
+
+  function onClose(e: REMouseEvent) {
+    e.stopPropagation()
+    close(win.instanceId)
+  }
+
+  function onMinimize(e: REMouseEvent) {
+    e.stopPropagation()
+    setSaved(null)
+    minimize(win.instanceId)
+  }
+
+  function onMaximize(e: REMouseEvent) {
+    e.stopPropagation()
+    focus(win.instanceId)
+    if (saved) {
+      move(win.instanceId, saved.x, saved.y)
+      resize(win.instanceId, saved.w, saved.h)
+      setSaved(null)
+      return
+    }
+    const stage = stageRect()
+    setSaved({ x: win.x, y: win.y, w: win.w, h: win.h })
+    move(win.instanceId, 8, 8)
+    resize(
+      win.instanceId,
+      Math.max(360, stage.width - 16),
+      Math.max(280, stage.height - 16),
+    )
+  }
+
+  if (win.minimized) return null
+
+  return (
+    <motion.div
+      className={`os-window ${dragging ? 'is-dragging' : ''} ${focused ? 'is-focused' : ''} ${maximized ? 'is-max' : ''}`}
+      style={{
+        left: win.x,
+        top: win.y,
+        width: win.w,
+        height: win.h,
+        zIndex: win.z,
+        ['--app-color' as string]: APP_COLORS[win.appId],
+      }}
+      initial={{ opacity: 0, scale: 0.94, y: 14 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96, y: 8 }}
+      transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
+      onPointerDown={() => focus(win.instanceId)}
+    >
+      <div className="os-titlebar" onPointerDown={startDrag}>
+        <div className="os-traffic" onPointerDown={stopChromePointer}>
+          <button
+            type="button"
+            className="os-dot close"
+            aria-label="Close"
+            onClick={onClose}
+          />
+          <button
+            type="button"
+            className="os-dot min"
+            aria-label="Minimize"
+            onClick={onMinimize}
+          />
+          <button
+            type="button"
+            className={`os-dot max ${maximized ? 'is-restored' : ''}`}
+            aria-label={maximized ? 'Restore' : 'Maximize'}
+            onClick={onMaximize}
+          />
+        </div>
+        <div className="os-title">
+          <span className="os-title-icon">
+            <Icon size={15} strokeWidth={2} aria-hidden />
+          </span>
+          <div>
+            <strong>{meta.title}</strong>
+            <em>{meta.subtitle}</em>
+          </div>
+        </div>
+        <div className="os-title-meta">
+          <span>app</span>
+          <span className="ok">ok</span>
+        </div>
+      </div>
+      <div className="os-body">
+        <Surface appId={win.appId} />
+      </div>
+      <footer className="os-statusbar">
+        <span>{win.appId}</span>
+        <span>garyjeppesen.com</span>
+        <span>{focused ? 'focused' : 'background'}</span>
+      </footer>
+      <div className="os-resize" onPointerDown={startResize} aria-hidden />
+    </motion.div>
+  )
+}
