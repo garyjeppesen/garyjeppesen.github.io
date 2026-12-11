@@ -148,7 +148,9 @@ function SessionCard({
         </li>
         <li>
           <em>Company</em>
-          <span>MyMetrix</span>
+          <a className="sys-link" href="https://mymetrix.co" target="_blank" rel="noopener">
+            mymetrix.co ↗
+          </a>
         </li>
         <li>
           <em>Uptime</em>

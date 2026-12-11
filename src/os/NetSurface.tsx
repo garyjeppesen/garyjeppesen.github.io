@@ -18,7 +18,7 @@ const BOOKMARKS: Bookmark[] = [
   {
     id: 'mymetrix',
     label: 'MyMetrix',
-    url: 'https://www.mymetrix.co',
+    url: 'https://mymetrix.co',
     note: 'Software and consulting',
   },
   {

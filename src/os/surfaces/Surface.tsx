@@ -246,18 +246,18 @@ function MetrixSurface() {
       <p className="surface-kicker">Company</p>
       <h2>MyMetrix</h2>
       <p className="surface-lead">
-        Software studio and consulting firm — products like uStor, client
-        builds, and fractional CFO/CTO work when the fit is right. This site is
+        Fractional CFO and CTO leadership for growing businesses, plus the
+        apps Gary builds and ships — uStor, ReadySetGrad and more. This site is
         the personal desk; MyMetrix is the company.
       </p>
       <div className="surface-actions">
         <a
           className="os-btn primary"
-          href="https://www.mymetrix.co"
+          href="https://mymetrix.co"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener"
         >
-          mymetrix.co
+          Visit mymetrix.co ↗
         </a>
       </div>
     </div>

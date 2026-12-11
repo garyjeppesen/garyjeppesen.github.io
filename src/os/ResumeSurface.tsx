@@ -62,7 +62,7 @@ export function ResumeSurface() {
             <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
               <Link2 size={13} /> linkedin.com/in/garyjeppesen
             </a>
-            <a href="https://www.mymetrix.co" target="_blank" rel="noreferrer">
+            <a href="https://mymetrix.co" target="_blank" rel="noreferrer">
               mymetrix.co
             </a>
             <a href="https://ustor.xyz" target="_blank" rel="noreferrer">

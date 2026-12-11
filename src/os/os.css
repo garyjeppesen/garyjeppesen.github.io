@@ -1852,6 +1852,20 @@ html[data-sys-right='1'] .desktop-stage {
   white-space: nowrap;
 }
 
+.sys-metrics a.sys-link {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: var(--sys-accent, #3dd6c6);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sys-metrics a.sys-link:hover {
+  text-decoration: underline;
+}
+
 .sys-list {
   list-style: none;
   margin: 0;
