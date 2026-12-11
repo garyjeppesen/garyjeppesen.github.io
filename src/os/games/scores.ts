@@ -7,6 +7,7 @@ export type GameId =
   | 'invaders'
   | 'pong'
   | 'hopper'
+  | 'pacman'
 
 export type ScoreEntry = {
   initials: string
@@ -28,6 +29,7 @@ export const GAME_LABELS: Record<GameId, string> = {
   invaders: 'Invaders',
   pong: 'Pong',
   hopper: 'Hopper',
+  pacman: 'Pac-Maze',
 }
 
 export const ALL_GAME_IDS = Object.keys(GAME_LABELS) as GameId[]
@@ -181,10 +183,6 @@ export function getBestHighScore(): {
 
 export function isGameId(v: string | null | undefined): v is GameId {
   return !!v && (ALL_GAME_IDS as string[]).includes(v)
-}
-
-export function countGamesWithScores(): number {
-  return ALL_GAME_IDS.filter((id) => getHighScore(id) > 0).length
 }
 
 export const ARCADE_LAUNCH_KEY = 'jeppos.arcade.launch'

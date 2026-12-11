@@ -2,6 +2,7 @@ import { lazy, Suspense, useState, type ComponentType } from 'react'
 import {
   Crosshair,
   Gamepad2,
+  Ghost,
   Joystick,
   Orbit,
   PanelLeft,
@@ -43,6 +44,9 @@ const PongGame = lazy(() =>
 )
 const HopperGame = lazy(() =>
   import('./hopper/HopperGame').then((m) => ({ default: m.HopperGame })),
+)
+const PacmanGame = lazy(() =>
+  import('./pacman/PacmanGame').then((m) => ({ default: m.PacmanGame })),
 )
 
 const GAMES: {
@@ -98,10 +102,10 @@ const GAMES: {
   {
     id: 'missile',
     title: 'Missile Defender',
-    blurb: 'Defend the cities. Click to intercept incoming missiles.',
+    blurb: 'Defend cities with 10 ABMs each. MIRVs, bombers, satellites, and smart bombs.',
     Icon: Crosshair,
     accent: '#e85a2a',
-    tags: ['Waves', 'Cities', 'Batteries'],
+    tags: ['MIRVs', 'Smart bombs', 'Fliers'],
     cabinet: 'Missile Defender',
     Comp: MissileGame,
   },
@@ -134,6 +138,16 @@ const GAMES: {
     tags: ['Lanes', 'Timing', 'Lives'],
     cabinet: 'Hopper',
     Comp: HopperGame,
+  },
+  {
+    id: 'pacman',
+    title: 'Pac-Maze',
+    blurb: 'Classic maze chomp — dots, power pellets, and four ghosts.',
+    Icon: Ghost,
+    accent: '#ffe14a',
+    tags: ['Maze', 'Ghosts', 'Levels'],
+    cabinet: 'Pac-Maze',
+    Comp: PacmanGame,
   },
 ]
 

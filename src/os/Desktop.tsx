@@ -7,11 +7,7 @@ import { usePrefs } from './PrefsContext'
 import { Spotlight } from './Spotlight'
 import { SystemRail, ToastStack } from './SystemChrome'
 import { APP_COLORS, APP_ICONS } from './appIcons'
-import {
-  countGamesWithScores,
-  isGameId,
-  setArcadeLaunch,
-} from './games/scores'
+import { isGameId, setArcadeLaunch } from './games/scores'
 import { APPS, DOCK_ORDER, type AppId } from './types'
 import { WeatherMenubarChip, WeatherProvider } from './Weather'
 import { WindowFrame } from './WindowFrame'
@@ -20,7 +16,6 @@ export function Desktop() {
   const { booted, windows, openApp, restore, time, setTime } = useOs()
   const { prefs } = usePrefs()
   const [dateStr, setDateStr] = useState('')
-  const [arcadeBadge, setArcadeBadge] = useState(() => countGamesWithScores())
 
   useEffect(() => {
     function tick() {
@@ -43,18 +38,6 @@ export function Desktop() {
     const id = window.setInterval(tick, 20_000)
     return () => clearInterval(id)
   }, [setTime])
-
-  useEffect(() => {
-    if (!booted) return
-    const refresh = () => setArcadeBadge(countGamesWithScores())
-    refresh()
-    window.addEventListener('focus', refresh)
-    const id = window.setInterval(refresh, 4000)
-    return () => {
-      window.removeEventListener('focus', refresh)
-      clearInterval(id)
-    }
-  }, [booted])
 
   useEffect(() => {
     if (!booted) return
@@ -151,7 +134,6 @@ export function Desktop() {
           const Icon = APP_ICONS[id]
           const open = windows.some((w) => w.appId === id)
           const minimized = windows.some((w) => w.appId === id && w.minimized)
-          const badge = id === 'arcade' && arcadeBadge > 0 ? arcadeBadge : 0
           return (
             <button
               key={id}
@@ -170,11 +152,6 @@ export function Desktop() {
             >
               <span className="dock-icon">
                 <Icon size={24} strokeWidth={1.85} aria-hidden />
-                {badge > 0 && (
-                  <span className="dock-badge" aria-label={`${badge} games with high scores`}>
-                    {badge}
-                  </span>
-                )}
               </span>
               <span className="dock-label">{app.title}</span>
             </button>

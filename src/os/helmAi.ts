@@ -106,9 +106,11 @@ const rules: Rule[] = [
   },
   {
     test: (q) =>
-      /\b(arcade|game|tetris|snake|breakout|asteroids|missile|invaders)\b/.test(q),
+      /\b(arcade|game|tetris|snake|breakout|asteroids|missile|invaders|pong|hopper|pac.?man|pacmaze)\b/.test(
+        q,
+      ),
     reply: {
-      text: "Arcade has Tetris, Snake, Breakout, Asteroids, Missile Defender, Space Invaders, Pong, and Hopper — with classic 3-letter high scores. Opening it.",
+      text: "Arcade has Tetris, Snake, Breakout, Asteroids, Missile Defender, Space Invaders, Pong, Hopper, and Pac-Maze — with classic 3-letter high scores. Opening it.",
       open: ['arcade'],
     },
   },
