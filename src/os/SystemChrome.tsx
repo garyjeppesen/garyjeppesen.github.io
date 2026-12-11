@@ -164,6 +164,12 @@ function SessionCard({
           <em>Arcade best</em>
           <span>{bestLabel}</span>
         </li>
+        <li>
+          <em>Contact</em>
+          <a className="sys-link" href="/contact">
+            Send a note →
+          </a>
+        </li>
       </ul>
     </div>
   )

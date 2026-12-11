@@ -1,0 +1,130 @@
+.cp {
+  --cp-bg: #0d1420;
+  --cp-ink: #eef3f8;
+  --cp-soft: rgba(238, 243, 248, 0.72);
+  --cp-muted: rgba(238, 243, 248, 0.5);
+  --cp-line: rgba(255, 255, 255, 0.12);
+  --cp-accent: #3dd6c6;
+  --cp-signal: #ff7a45;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--cp-ink);
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(61, 214, 198, 0.16), transparent 60%),
+    radial-gradient(50rem 40rem at -10% 110%, rgba(255, 122, 69, 0.12), transparent 60%),
+    var(--cp-bg);
+}
+.cp a { color: var(--cp-accent); text-decoration: none; }
+.cp a:hover { text-decoration: underline; }
+.cp-top, .cp-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem clamp(1.2rem, 4vw, 3rem);
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.8rem;
+}
+.cp-top { border-bottom: 1px solid var(--cp-line); }
+.cp-brand { color: var(--cp-ink) !important; font-weight: 500; letter-spacing: 0.04em; }
+.cp-brand span { color: var(--cp-signal); }
+.cp-foot { color: var(--cp-muted); border-top: 1px solid var(--cp-line); margin-top: auto; }
+.cp-main {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) clamp(1.2rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+.cp-kicker {
+  margin: 0 0 0.6rem;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cp-accent);
+}
+.cp h1 {
+  margin: 0;
+  font-family: 'Barlow', 'Source Sans 3', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.cp-lead { margin: 1rem 0 1.8rem; font-size: 1.1rem; line-height: 1.55; color: var(--cp-soft); }
+.cp-ways { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.cp-ways em {
+  display: block;
+  font-style: normal;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cp-muted);
+  margin-bottom: 0.15rem;
+}
+.cp-ways a, .cp-ways span { font-size: 1.02rem; font-weight: 600; }
+.cp-card {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--cp-line);
+  border-radius: 18px;
+  padding: clamp(1.3rem, 3vw, 2rem);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+.cp-form { display: grid; gap: 1rem; }
+.cp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.cp-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cp-muted);
+}
+.cp-form input, .cp-form select, .cp-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--cp-line);
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem;
+  font: inherit;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--cp-ink);
+  background: rgba(0, 0, 0, 0.25);
+}
+.cp-form select option { color: #111; }
+.cp-form input:focus, .cp-form select:focus, .cp-form textarea:focus {
+  outline: 2px solid var(--cp-accent);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+.cp-form textarea { resize: vertical; min-height: 8rem; }
+.cp-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.cp-btn {
+  justify-self: start;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.8rem 1.5rem;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #0d1420;
+  background: var(--cp-accent);
+  cursor: pointer;
+}
+.cp-btn:disabled { opacity: 0.6; cursor: default; }
+.cp-btn.ghost { background: transparent; color: var(--cp-ink); border: 1px solid var(--cp-line); }
+.cp-error { margin: 0; color: var(--cp-signal); }
+.cp-done h2 { margin: 0 0 0.5rem; font-family: 'Barlow', sans-serif; font-size: 1.6rem; }
+.cp-done p { margin: 0 0 1.4rem; color: var(--cp-soft); }
+@media (max-width: 760px) {
+  .cp-main, .cp-row { grid-template-columns: 1fr; }
+}

@@ -126,6 +126,5 @@ export const DOCK_ORDER: AppId[] = [
 
 export const EMAIL =
   (import.meta.env.VITE_CONTACT_EMAIL as string) || 'gary@mymetrix.co'
-export const FORMSPREE = import.meta.env.VITE_FORMSPREE_ENDPOINT as string
 
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/garyjeppesen/'

@@ -3,7 +3,8 @@ import { AskSurface } from '../AskSurface'
 import { NetSurface } from '../NetSurface'
 import { ResumeSurface } from '../ResumeSurface'
 import { SettingsSurface } from '../SettingsSurface'
-import { EMAIL, FORMSPREE, LINKEDIN_URL, type AppId } from '../types'
+import { EMAIL, LINKEDIN_URL, type AppId } from '../types'
+import { CONTACT_TOPICS, sendContact } from '../../contact/send'
 import { useOs } from '../OsContext'
 
 const ArcadeSurface = lazy(() =>
@@ -276,17 +277,8 @@ function MailSurface() {
     setSending(true)
     setStatus(null)
     const form = e.currentTarget
-    const data = new FormData(form)
     try {
-      if (!FORMSPREE) {
-        throw new Error('Missing Formspree endpoint')
-      }
-      const res = await fetch(FORMSPREE, {
-        method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' },
-      })
-      if (!res.ok) throw new Error('Send failed')
+      await sendContact(form)
       setStatus({ tone: 'ok', text: 'Message sent. I’ll get back to you.' })
       form.reset()
     } catch {
@@ -313,6 +305,9 @@ function MailSurface() {
         <a className="os-btn" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
           LinkedIn
         </a>
+        <a className="os-btn" href="/contact">
+          Contact page
+        </a>
         <button type="button" className="os-btn" onClick={() => openApp('ask')}>
           Ask instead
         </button>
@@ -327,9 +322,26 @@ function MailSurface() {
           <input name="email" type="email" required autoComplete="email" />
         </label>
         <label>
+          About
+          <select name="subject" defaultValue={CONTACT_TOPICS[0]}>
+            {CONTACT_TOPICS.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </label>
+        <label>
           Message
           <textarea name="message" rows={5} required />
         </label>
+        <input
+          className="cp-hp"
+          style={{ position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 }}
+          type="text"
+          name="_honeypot"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
         <button type="submit" className="os-btn primary" disabled={sending}>
           {sending ? 'Sending…' : 'Send'}
         </button>
