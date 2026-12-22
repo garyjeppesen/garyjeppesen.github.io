@@ -31,14 +31,14 @@ const rules: Rule[] = [
   {
     test: (q) => /\b(board|advisory|director)\b/.test(q),
     reply: {
-      text: "Gary is interested in board and advisory seats. He’s been a CFO and a CTO — school district finance at scale, FinTech, and he still builds software. Opening his resume.",
+      text: "Gary is open to board and advisory seats, plus fractional CFO/CTO and project work. He’s been a CFO, COO and CTO: enterprise-scale finance, public-company SEC reporting and SOX, payments, and 24 acquisitions. Opening his resume.",
       open: ['resume'],
     },
   },
   {
     test: (q) => /\b(cfo|finance|budget|treasury|audit|payroll)\b/.test(q),
     reply: {
-      text: "On the finance side: he’s CFO for one of Florida’s largest school districts — budget, treasury, payroll, audit, purchasing. Before that, CFO/COO roles in private industry. Opening Roles.",
+      text: "On the finance side: he’s CFO of a 13,000-employee organization with 130 sites (one of Florida’s largest school districts), running budget, treasury, payroll, audit and purchasing. Before that, CFO/COO roles in private industry. Opening Roles.",
       open: ['dual'],
     },
   },
@@ -59,7 +59,7 @@ const rules: Rule[] = [
   {
     test: (q) => /\b(mymetrix|company|consult|fractional)\b/.test(q),
     reply: {
-      text: "MyMetrix is Gary’s company — software, consulting, and sometimes fractional CFO/CTO work. Opening Metrix.",
+      text: "MyMetrix is Gary’s company: fractional CFO/CTO leadership, project work such as M&A integration, payments and SOX/PCI readiness, and the apps he builds. Opening MyMetrix.",
       open: ['metrix'],
     },
   },
@@ -108,7 +108,7 @@ const rules: Rule[] = [
     test: (q) =>
       /\b(arcade|game|tetris|snake|breakout|asteroids|missile|invaders)\b/.test(q),
     reply: {
-      text: "Arcade has Tetris, Snake, Breakout, Asteroids, Missile Defender, Space Invaders, Pong, and Hopper — with classic 3-letter high scores. Opening it.",
+      text: "Arcade has Tetris, Snake, Breakout, Asteroids, Missile Defender, Space Invaders, Pong, Hopper and Solitaire — with classic 3-letter high scores. Opening it.",
       open: ['arcade'],
     },
   },

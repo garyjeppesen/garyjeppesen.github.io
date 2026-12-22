@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { ArrowLeft, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react'
+import { TouchControls, type PadLayout } from './TouchControls'
 import {
   formatScore,
   getBoard,
@@ -30,6 +31,8 @@ export type GameShellProps = {
   overlayTitle?: string
   overlayHint?: string
   cabinetTag?: string
+  /** On-screen buttons (touch, mouse and trackpad). */
+  pad?: PadLayout
 }
 
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.split('')
@@ -53,6 +56,7 @@ export function GameShell({
   overlayTitle,
   overlayHint,
   cabinetTag = 'Cabinet',
+  pad,
 }: GameShellProps) {
   const [board, setBoard] = useState<ScoreEntry[]>(() => getBoard(gameId))
   const [entryMode, setEntryMode] = useState(false)
@@ -252,6 +256,8 @@ export function GameShell({
           </div>
         )}
       </div>
+
+      {pad && <TouchControls layout={pad} />}
 
       <footer className="arcade-controls">{controls}</footer>
     </div>

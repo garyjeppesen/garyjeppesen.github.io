@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { GameShell } from '../GameShell'
+import { PADS } from '../pads'
 import { formatScore, getHighScore } from '../scores'
 import { sfx, unlockAudio } from '../sfx'
 
@@ -660,6 +661,7 @@ export function TetrisGame({ onBack }: { onBack: () => void }) {
 
   return (
     <GameShell
+      pad={PADS.tetris}
       title="Tetris"
       gameId="tetris"
       cabinetTag="Tetris"

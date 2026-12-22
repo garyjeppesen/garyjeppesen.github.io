@@ -7,6 +7,7 @@ export type GameId =
   | 'invaders'
   | 'pong'
   | 'hopper'
+  | 'solitaire'
 
 export type ScoreEntry = {
   initials: string
@@ -28,6 +29,7 @@ export const GAME_LABELS: Record<GameId, string> = {
   invaders: 'Invaders',
   pong: 'Pong',
   hopper: 'Hopper',
+  solitaire: 'Solitaire',
 }
 
 export const ALL_GAME_IDS = Object.keys(GAME_LABELS) as GameId[]

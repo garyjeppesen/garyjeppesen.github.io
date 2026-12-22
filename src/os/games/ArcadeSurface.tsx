@@ -7,6 +7,7 @@ import {
   PanelLeft,
   PersonStanding,
   Rocket,
+  Spade,
   Squircle,
   Target,
 } from 'lucide-react'
@@ -40,6 +41,9 @@ const InvadersGame = lazy(() =>
 )
 const PongGame = lazy(() =>
   import('./pong/PongGame').then((m) => ({ default: m.PongGame })),
+)
+const SolitaireGame = lazy(() =>
+  import('./solitaire/SolitaireGame').then((m) => ({ default: m.SolitaireGame })),
 )
 const HopperGame = lazy(() =>
   import('./hopper/HopperGame').then((m) => ({ default: m.HopperGame })),
@@ -135,6 +139,16 @@ const GAMES: {
     cabinet: 'Hopper',
     Comp: HopperGame,
   },
+  {
+    id: 'solitaire',
+    title: 'Solitaire',
+    blurb: 'Klondike with draw 1 or 3, drag or tap to move, undo, hints and auto-finish.',
+    Icon: Spade,
+    accent: '#1f9d6b',
+    tags: ['Draw 1 / 3', 'Undo', 'Hints'],
+    cabinet: 'Solitaire',
+    Comp: SolitaireGame,
+  },
 ]
 
 function GameFallback() {
@@ -171,8 +185,9 @@ export function ArcadeSurface() {
         Choose a game
       </h2>
       <p className="surface-lead">
-        Click a game, then use the keyboard. Sound is on by default — mute with
-        the speaker icon. Esc pauses.
+        Pick a game. Play with the keyboard, or with the on-screen buttons by
+        touch, mouse or trackpad. Sound is on by default; mute it with the
+        speaker icon. Esc pauses.
       </p>
 
       <div className="arcade-grid">

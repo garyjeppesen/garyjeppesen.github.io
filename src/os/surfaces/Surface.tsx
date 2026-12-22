@@ -284,43 +284,84 @@ function BuildSurface() {
   )
 }
 
+const ENGAGEMENTS = [
+  'Interim or fractional CFO / CTO',
+  'M&A due diligence and integration',
+  'Payments strategy and processor platforms',
+  'SOX, PCI and SOC readiness',
+  'Finance systems, ERP and data warehouse projects',
+  'Putting AI to work in finance and engineering',
+]
+
 function LedgerSurface() {
+  const { openApp } = useOs()
   return (
     <div className="surface">
       <p className="surface-kicker">Background</p>
-      <h2>Three lanes, one career</h2>
+      <h2>Enterprise finance and technology leadership</h2>
       <p className="surface-lead">
-        School-district finance at scale, payments infrastructure, and shipping
-        product — not a single track.
+        CFO and CTO experience across public companies, a fast-growing payments
+        business and a 13,000-person organization. Available as a fractional
+        executive or for defined projects, for companies in the $5–50 billion
+        range.
       </p>
       <div className="ledger-grid">
         <article>
           <p className="surface-kicker">01 / Finance</p>
-          <h3>District-scale CFO</h3>
+          <h3>CFO at enterprise scale</h3>
           <p>
-            CFO for one of Florida’s largest school districts: budget, treasury,
-            payroll, audit, and purchasing across 80,000+ students, 13,000
-            employees, and 130 schools.
+            Chief Financial Officer of a 13,000-employee organization with 130
+            sites: budget, treasury, payroll, audit and purchasing, reporting to
+            an elected board and the public. MBA in Finance.
           </p>
         </article>
         <article>
-          <p className="surface-kicker">02 / Payments</p>
-          <h3>FinTech platforms</h3>
+          <p className="surface-kicker">02 / Public company</p>
+          <h3>SEC reporting and SOX</h3>
           <p>
-            A decade-plus in payments — BIN setups with Fiserv and TSYS,
-            gateways, underwriting through onboarding. Platforms used by 40,000+
-            merchants.
+            Prepared and reviewed SEC filings at a publicly traded timeshare and
+            land development company, including the accounting for interest rate
+            swaps and mortgage-backed securitizations, and cut the monthly close
+            from 25 days to under 10. Later built the SOX 404 IT controls at
+            Mandalay Resort Group, a $2.5 billion public company.
           </p>
         </article>
         <article>
-          <p className="surface-kicker">03 / Product</p>
-          <h3>Hands-on builder</h3>
+          <p className="surface-kicker">03 / Growth &amp; M&amp;A</p>
+          <h3>$10M to $100M, 24 deals</h3>
           <p>
-            Still develops. Led mobile, systems, and web product in Agile and
-            DevOps shops — including customer-facing platforms with millions of
-            end users.
+            As COO and CTO of an Inc. 5000 payments company with 500+ employees,
+            helped grow revenue from $10 million to $100 million, and closed and
+            integrated 24 acquisitions and mergers.
           </p>
         </article>
+        <article>
+          <p className="surface-kicker">04 / Payments &amp; technology</p>
+          <h3>Platforms, controls and data</h3>
+          <p>
+            Built full-service card processing platforms on Fiserv and TSYS, led
+            PCI and SOC compliance, and ran the data warehouse and dashboards the
+            business was managed by. Still writes code: three apps live in the
+            app stores.
+          </p>
+        </article>
+      </div>
+
+      <div className="ledger-engage">
+        <p className="surface-kicker">Fractional and project work</p>
+        <ul>
+          {ENGAGEMENTS.map((e) => (
+            <li key={e}>{e}</li>
+          ))}
+        </ul>
+        <div className="surface-actions">
+          <button type="button" className="os-btn primary" onClick={() => openApp('mail')}>
+            Discuss a project
+          </button>
+          <button type="button" className="os-btn" onClick={() => openApp('resume')}>
+            View resume
+          </button>
+        </div>
       </div>
     </div>
   )
@@ -332,8 +373,9 @@ function MetrixSurface() {
       <p className="surface-kicker">Company</p>
       <h2>MyMetrix</h2>
       <p className="surface-lead">
-        Fractional CFO and CTO leadership for growing businesses, plus the
-        apps Gary builds and ships: NoRummage, PetLoo, PinParkSpot and more on the way. This site is
+        Fractional CFO and CTO leadership and project work for enterprises and
+        growing businesses, plus the apps Gary builds and ships: NoRummage,
+        PetLoo, PinParkSpot and more on the way. This site is
         the personal desk; MyMetrix is the company.
       </p>
       <div className="surface-actions">

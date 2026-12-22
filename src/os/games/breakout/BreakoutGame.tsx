@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { GameShell } from '../GameShell'
+import { PADS } from '../pads'
 import { formatScore, getHighScore } from '../scores'
 import { sfx, unlockAudio } from '../sfx'
 
@@ -658,6 +659,7 @@ export function BreakoutGame({ onBack }: { onBack: () => void }) {
 
   return (
     <GameShell
+      pad={PADS.breakout}
       title="Breakout"
       gameId="breakout"
       cabinetTag="Breakout"

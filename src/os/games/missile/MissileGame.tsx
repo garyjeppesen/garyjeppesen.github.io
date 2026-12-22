@@ -37,7 +37,16 @@ function waveSplitChance(wave: number): number {
 }
 
 type City = { x: number; w: number; alive: boolean; hue: number }
-type Battery = { x: number; ammo: number; maxAmmo: number }
+type Battery = {
+  x: number
+  ammo: number
+  maxAmmo: number
+  /** 0 = intact; each hit adds 1 (shown as scorch, smoke and cracks). Repaired each wave. */
+  damage: number
+  /** Time of the last hit and missiles lost, for the "-N" readout. */
+  hitAt: number
+  lost: number
+}
 type TrailPt = { x: number; y: number }
 
 type Enemy = {
@@ -114,9 +123,9 @@ function buildCities(): City[] {
 function buildBatteries(): Battery[] {
   const maxAmmo = waveAmmo(1)
   return [
-    { x: W * 0.18, ammo: maxAmmo, maxAmmo },
-    { x: W * 0.5, ammo: maxAmmo, maxAmmo },
-    { x: W * 0.82, ammo: maxAmmo, maxAmmo },
+    { x: W * 0.18, ammo: maxAmmo, maxAmmo, damage: 0, hitAt: 0, lost: 0 },
+    { x: W * 0.5, ammo: maxAmmo, maxAmmo, damage: 0, hitAt: 0, lost: 0 },
+    { x: W * 0.82, ammo: maxAmmo, maxAmmo, damage: 0, hitAt: 0, lost: 0 },
   ]
 }
 
@@ -166,7 +175,15 @@ function aliveCities(s: Snap): City[] {
   return s.cities.filter((c) => c.alive)
 }
 
+const BATTERY_HIT_HALF_W = 26
+
 function pickTarget(s: Snap): { x: number; y: number } {
+  // Some missiles go for the batteries, more often in later waves.
+  const armed = s.batteries.filter((b) => b.ammo > 0)
+  if (armed.length > 0 && Math.random() < Math.min(0.3, 0.14 + s.wave * 0.02)) {
+    const b = armed[Math.floor(Math.random() * armed.length)]
+    return { x: b.x, y: GROUND_Y - 6 }
+  }
   const cities = aliveCities(s)
   if (cities.length === 0) return { x: W / 2, y: GROUND_Y }
   const c = cities[Math.floor(Math.random() * cities.length)]
@@ -193,22 +210,29 @@ function spawnEnemy(s: Snap, fromX?: number, fromY?: number, target?: { x: numbe
   })
 }
 
-function nearestBattery(s: Snap, clickX: number): number {
-  let best = 0
+/** The battery closest to the aim point that still has missiles (-1 if all are empty). */
+function nearestBattery(s: Snap, aimX: number, aimY: number): number {
+  let best = -1
   let bestD = Infinity
   for (let i = 0; i < s.batteries.length; i++) {
     const b = s.batteries[i]
     if (b.ammo <= 0) continue
-    const d = Math.abs(b.x - clickX)
+    const d = Math.hypot(b.x - aimX, GROUND_Y - 8 - aimY)
     if (d < bestD) {
       bestD = d
       best = i
     }
   }
-  for (let i = 0; i < s.batteries.length; i++) {
-    if (s.batteries[i].ammo > 0) return i
-  }
   return best
+}
+
+/** A hit knocks out half the battery's remaining missiles (at least 3). */
+function damageBattery(b: Battery, now: number) {
+  const lost = Math.min(b.ammo, Math.max(3, Math.ceil(b.ammo / 2)))
+  b.ammo -= lost
+  b.damage += 1
+  b.hitAt = now
+  b.lost = lost
 }
 
 function addExplosion(s: Snap, x: number, y: number, maxR = EXPLOSION_MAX_R, hot = true) {
@@ -293,12 +317,12 @@ export function MissileGame({ onBack }: { onBack: () => void }) {
       if (!s.waveActive && s.waveSpawned >= s.waveTotal && s.enemies.length === 0) {
         s.waveActive = true
       }
-      const idx = nearestBattery(s, canvasX)
-      const bat = s.batteries[idx]
-      if (bat.ammo <= 0) {
+      const idx = nearestBattery(s, canvasX, canvasY)
+      if (idx < 0) {
         beep(sfx.warn)
         return
       }
+      const bat = s.batteries[idx]
       bat.ammo -= 1
       unlockAudio()
       beep(sfx.shoot)
@@ -332,6 +356,8 @@ export function MissileGame({ onBack }: { onBack: () => void }) {
       for (const b of s.batteries) {
         b.ammo = maxAmmo
         b.maxAmmo = maxAmmo
+        b.damage = 0
+        b.lost = 0
       }
       s.waveTotal = waveMissileCount(s.wave)
       s.waveSpawned = 0
@@ -449,7 +475,16 @@ export function MissileGame({ onBack }: { onBack: () => void }) {
             e.y += e.vy * (dt / 16)
 
             if (e.y >= e.ty - 4) {
-              // hit ground target
+              // hit ground target: a battery first, then a city
+              const bat = s.batteries.find((b) => Math.abs(e.x - b.x) < BATTERY_HIT_HALF_W)
+              if (bat) {
+                damageBattery(bat, now)
+                addExplosion(s, bat.x, GROUND_Y - 16, 34, false)
+                beep(sfx.die)
+                s.flash = 8
+                e.y = H + 50
+                continue
+              }
               for (const c of s.cities) {
                 if (!c.alive) continue
                 const cx = c.x + c.w / 2
@@ -836,11 +871,68 @@ function drawLauncher(ctx: CanvasRenderingContext2D, b: Battery, now: number) {
   ctx.fillText(b.ammo === 1 ? 'MISSILE' : 'MISSILES', bx, by + 34)
   ctx.textAlign = 'start'
 
+  if (b.damage > 0) drawBatteryDamage(ctx, b, now)
+
   if (b.ammo <= 0) {
     ctx.fillStyle = 'rgba(255,80,60,0.75)'
     ctx.font = '700 8px IBM Plex Mono, monospace'
     ctx.textAlign = 'center'
     ctx.fillText('EMPTY', bx, by - 42)
+    ctx.textAlign = 'start'
+  }
+}
+
+function drawBatteryDamage(ctx: CanvasRenderingContext2D, b: Battery, now: number) {
+  const bx = b.x
+  const by = GROUND_Y
+  const level = Math.min(3, b.damage)
+
+  // scorch over the bunker
+  ctx.fillStyle = `rgba(10,8,6,${0.28 + level * 0.14})`
+  roundRect(ctx, bx - 18, by - 32, 36, 22, 4)
+  ctx.fill()
+
+  // cracks
+  ctx.strokeStyle = 'rgba(255,120,60,0.85)'
+  ctx.lineWidth = 1.2
+  ctx.beginPath()
+  ctx.moveTo(bx - 12, by - 30)
+  ctx.lineTo(bx - 6, by - 22)
+  ctx.lineTo(bx - 9, by - 14)
+  if (level >= 2) {
+    ctx.moveTo(bx + 10, by - 31)
+    ctx.lineTo(bx + 4, by - 20)
+    ctx.lineTo(bx + 9, by - 12)
+  }
+  ctx.stroke()
+
+  // smoke rising from the bunker
+  for (let i = 0; i < 2 + level * 2; i++) {
+    const t = ((now * 0.0006 + i * 0.37) % 1 + 1) % 1
+    const sx = bx - 6 + ((i * 7) % 14) + Math.sin(now * 0.002 + i) * 4
+    const sy = by - 34 - t * 34
+    ctx.fillStyle = `rgba(120,120,130,${0.35 * (1 - t)})`
+    ctx.beginPath()
+    ctx.arc(sx, sy, 3 + t * 6, 0, Math.PI * 2)
+    ctx.fill()
+  }
+
+  // flicker of fire for heavy damage
+  if (level >= 2) {
+    ctx.fillStyle = `rgba(255,${140 + Math.floor(Math.sin(now * 0.03) * 40)},40,0.8)`
+    ctx.beginPath()
+    ctx.arc(bx - 4, by - 31, 2.5 + Math.sin(now * 0.05) * 1, 0, Math.PI * 2)
+    ctx.fill()
+  }
+
+  // "-N MISSILES" readout for 1.6 s after a hit
+  const since = now - b.hitAt
+  if (b.lost > 0 && since < 1600) {
+    const a = 1 - since / 1600
+    ctx.textAlign = 'center'
+    ctx.fillStyle = `rgba(255,90,60,${a})`
+    ctx.font = '700 11px IBM Plex Mono, monospace'
+    ctx.fillText(`-${b.lost} MISSILES`, bx, by - 50 - (1 - a) * 14)
     ctx.textAlign = 'start'
   }
 }

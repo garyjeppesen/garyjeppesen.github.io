@@ -74,10 +74,10 @@ export function ResumeSurface() {
         <section className="resume-section">
           <h2>Summary</h2>
           <p>
-            Executive with deep experience in finance and technology. I’ve worked
-            as CFO and as CTO — including public-sector scale, private industry,
-            and FinTech — and I still write software. Interested in board and
-            advisory roles.
+            Finance and technology executive with 25+ years as CFO, COO and CTO:
+            enterprise-scale finance, public-company SEC reporting and SOX, payments
+            platforms, and 24 acquisitions. I still write software. Available for
+            fractional CFO/CTO roles, defined projects, and board or advisory seats.
           </p>
         </section>
 
@@ -98,12 +98,38 @@ export function ResumeSurface() {
 
           <div className="resume-job">
             <div className="resume-job-head">
-              <h3>CFO / COO · private industry</h3>
-              <span>Multiple firms</span>
+              <h3>COO / CTO</h3>
+              <span>MiCamp Solutions · payments</span>
             </div>
             <p>
-              Owned finance and operations through growth and turnarounds —
-              controls, reporting, and keeping the foundation solid.
+              Executive team of an Inc. 5000 payments company with 500+ employees.
+              Helped grow revenue from $10M to $100M, closed and integrated 24
+              acquisitions and mergers, set up Fiserv and TSYS processing platforms,
+              and led PCI and SOC compliance.
+            </p>
+          </div>
+
+          <div className="resume-job">
+            <div className="resume-job-head">
+              <h3>Senior Auditor, Internal Audit</h3>
+              <span>Mandalay Resort Group · $2.5B public company</span>
+            </div>
+            <p>
+              Built the IT controls for the company’s Sarbanes-Oxley 404 program
+              across corporate IT and 12 decentralized IT departments, and set up the IT
+              audit function.
+            </p>
+          </div>
+
+          <div className="resume-job">
+            <div className="resume-job-head">
+              <h3>VP, Finance &amp; Accounting / Controller</h3>
+              <span>MEGO Financial · public company</span>
+            </div>
+            <p>
+              Prepared and reviewed SEC filings, accounted for swaps and
+              mortgage-backed securitizations, supported 3 acquisitions, and cut the
+              monthly close from 25 days to under 10.
             </p>
           </div>
 
@@ -189,8 +215,9 @@ export function ResumeSurface() {
         <section className="resume-section">
           <h2>Focus</h2>
           <p>
-            Board and advisory seats. Occasional fractional CFO/CTO when it’s a
-            good fit. Reach out by email.
+            Fractional CFO/CTO and project work (M&amp;A integration, payments,
+            SOX/PCI readiness, finance systems and data), plus board and advisory
+            seats. Reach out by email.
           </p>
         </section>
 

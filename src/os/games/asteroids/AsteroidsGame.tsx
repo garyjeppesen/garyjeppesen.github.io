@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { GameShell } from '../GameShell'
+import { PADS } from '../pads'
 import { formatScore, getHighScore } from '../scores'
 import { sfx, unlockAudio } from '../sfx'
 
@@ -440,6 +441,7 @@ export function AsteroidsGame({ onBack }: { onBack: () => void }) {
 
   return (
     <GameShell
+      pad={PADS.asteroids}
       title="Asteroids"
       gameId="asteroids"
       cabinetTag="Asteroids"
