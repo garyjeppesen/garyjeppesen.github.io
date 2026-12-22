@@ -65,8 +65,8 @@ export function ResumeSurface() {
             <a href="https://mymetrix.co" target="_blank" rel="noreferrer">
               mymetrix.co
             </a>
-            <a href="https://ustor.xyz" target="_blank" rel="noreferrer">
-              ustor.xyz
+            <a href="https://norummage.com" target="_blank" rel="noreferrer">
+              norummage.com
             </a>
           </div>
         </header>
@@ -136,10 +136,11 @@ export function ResumeSurface() {
               <span>Software, consulting, fractional CFO/CTO</span>
             </div>
             <p>
-              Software, consulting, and fractional CFO/CTO work. Built{' '}
-              <strong>uStor</strong> (iOS &amp; Android) — storage and box
-              organization with photos, QR labels, and search. More apps in late
-              testing.
+              Software, consulting, and fractional CFO/CTO work. Built and
+              shipped <strong>NoRummage</strong> (home and storage inventory),{' '}
+              <strong>PetLoo</strong> (shared pet care log) and{' '}
+              <strong>PinParkSpot</strong> (parking reminder), with more apps on
+              the way.
             </p>
           </div>
         </section>
@@ -168,7 +169,13 @@ export function ResumeSurface() {
           <h2>Selected products</h2>
           <ul className="resume-list">
             <li>
-              <strong>uStor</strong> — live on App Store &amp; Google Play; ustor.xyz
+              <strong>NoRummage</strong> — live on App Store &amp; Google Play; norummage.com
+            </li>
+            <li>
+              <strong>PetLoo</strong> — live on App Store &amp; Google Play; petloo.dev
+            </li>
+            <li>
+              <strong>PinParkSpot</strong> — live on the App Store; pinparkspot.com
             </li>
             <li>
               <strong>JeppOS</strong> — this site

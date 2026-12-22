@@ -176,7 +176,7 @@ export function WindowFrame({ win }: { win: OsWindow }) {
         <Surface appId={win.appId} />
       </div>
       <footer className="os-statusbar">
-        <span>{win.appId}</span>
+        <span>{meta.title}</span>
         <span>garyjeppesen.com</span>
         <span>{focused ? 'focused' : 'background'}</span>
       </footer>

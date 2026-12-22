@@ -22,10 +22,10 @@ const BOOKMARKS: Bookmark[] = [
     note: 'Software and consulting',
   },
   {
-    id: 'ustor',
-    label: 'uStor',
-    url: 'https://ustor.xyz',
-    note: 'Box and storage organization app',
+    id: 'norummage',
+    label: 'NoRummage',
+    url: 'https://norummage.com',
+    note: 'Home and storage inventory app',
   },
 ]
 

@@ -6,14 +6,17 @@ import { sfx, unlockAudio } from '../sfx'
 const W = 720
 const H = 520
 const GROUND_Y = H - 52
-const EXPLOSION_MAX_R = 56
+// Smaller blast and kill zones: you need a near-direct hit, not a lucky splash.
+const EXPLOSION_MAX_R = 38
+const IMPACT_KILL_R = 14
+const BLAST_KILL_FRACTION = 0.6
 const INTERCEPTOR_SPEED = 9.2
 
 /** Early waves crawl; later waves ramp hard. */
 function waveSpeed(wave: number): number {
-  const base = 0.42 + (wave - 1) * 0.14
-  const late = Math.max(0, wave - 5) * 0.12
-  return Math.min(3.2, base + late)
+  const base = 0.36 + (wave - 1) * 0.12
+  const late = Math.max(0, wave - 5) * 0.1
+  return Math.min(2.7, base + late)
 }
 
 function waveMissileCount(wave: number): number {
@@ -421,7 +424,7 @@ export function MissileGame({ onBack }: { onBack: () => void }) {
             const dist = Math.hypot(ic.tx - ic.x, ic.ty - ic.y)
             if (dist < INTERCEPTOR_SPEED * (dt / 16) + 2) {
               addExplosion(s, ic.tx, ic.ty, EXPLOSION_MAX_R, true)
-              destroyEnemiesInRadius(s, ic.tx, ic.ty, EXPLOSION_MAX_R * 0.85, beep)
+              destroyEnemiesInRadius(s, ic.tx, ic.ty, IMPACT_KILL_R, beep)
               ic.x = ic.tx
               ic.y = ic.ty - 999
             }
@@ -433,7 +436,7 @@ export function MissileGame({ onBack }: { onBack: () => void }) {
             ex.life -= dt / 16
             ex.r = ex.maxR * (1 - Math.max(0, ex.life / ex.maxLife) ** 1.6)
             if (ex.hot && ex.r > 8) {
-              destroyEnemiesInRadius(s, ex.x, ex.y, ex.r * 0.92, beep)
+              destroyEnemiesInRadius(s, ex.x, ex.y, ex.r * BLAST_KILL_FRACTION, beep)
             }
           }
           s.explosions = s.explosions.filter((ex) => ex.life > 0)
@@ -822,6 +825,16 @@ function drawLauncher(ctx: CanvasRenderingContext2D, b: Battery, now: number) {
     ctx.arc(bx, by - 22, 20, 0, Math.PI * 2)
     ctx.stroke()
   }
+
+  // missiles left in this battery, on the ground strip below it
+  ctx.textAlign = 'center'
+  ctx.fillStyle = b.ammo <= 0 ? 'rgba(255,80,60,0.9)' : b.ammo <= 3 ? '#ffb43c' : '#e8f1ff'
+  ctx.font = '700 17px IBM Plex Mono, monospace'
+  ctx.fillText(String(b.ammo), bx, by + 22)
+  ctx.fillStyle = 'rgba(200,215,235,0.6)'
+  ctx.font = '600 8px IBM Plex Mono, monospace'
+  ctx.fillText(b.ammo === 1 ? 'MISSILE' : 'MISSILES', bx, by + 34)
+  ctx.textAlign = 'start'
 
   if (b.ammo <= 0) {
     ctx.fillStyle = 'rgba(255,80,60,0.75)'

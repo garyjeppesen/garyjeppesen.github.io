@@ -1,5 +1,5 @@
 import { AnimatePresence } from 'framer-motion'
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { BootGate } from './Boot'
 import { NeuralField } from './NeuralField'
 import { useOs } from './OsContext'
@@ -21,6 +21,22 @@ export function Desktop() {
   const { prefs } = usePrefs()
   const [dateStr, setDateStr] = useState('')
   const [arcadeBadge, setArcadeBadge] = useState(() => countGamesWithScores())
+  const dockRef = useRef<HTMLElement>(null)
+  const [dockEdges, setDockEdges] = useState({ start: false, end: false })
+
+  // On narrow screens the dock scrolls sideways; fade the edge that has more apps.
+  const updateDockEdges = useCallback(() => {
+    const el = dockRef.current
+    if (!el) return
+    const max = el.scrollWidth - el.clientWidth
+    setDockEdges({ start: el.scrollLeft > 4, end: max - el.scrollLeft > 4 })
+  }, [])
+
+  useEffect(() => {
+    updateDockEdges()
+    window.addEventListener('resize', updateDockEdges)
+    return () => window.removeEventListener('resize', updateDockEdges)
+  }, [updateDockEdges, booted])
 
   useEffect(() => {
     function tick() {
@@ -144,7 +160,12 @@ export function Desktop() {
       <ToastStack show={booted} />
       <Spotlight />
 
-      <nav className="dock" aria-label="JeppOS applications">
+      <nav
+        ref={dockRef}
+        className={`dock ${dockEdges.start ? 'more-start' : ''} ${dockEdges.end ? 'more-end' : ''}`}
+        aria-label="JeppOS applications"
+        onScroll={updateDockEdges}
+      >
         <div className="dock-glow" aria-hidden />
         {DOCK_ORDER.map((id) => {
           const app = APPS[id]
@@ -167,6 +188,7 @@ export function Desktop() {
                 } else openApp(id)
               }}
               title={`${app.title} — ${app.subtitle}`}
+              aria-label={`${app.title}: ${app.subtitle}`}
             >
               <span className="dock-icon">
                 <Icon size={24} strokeWidth={1.85} aria-hidden />

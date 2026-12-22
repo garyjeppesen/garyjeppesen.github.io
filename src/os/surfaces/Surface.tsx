@@ -126,61 +126,125 @@ function DualSurface() {
   )
 }
 
+type AppLink = { label: string; href: string }
+
+type Product = {
+  name: string
+  status: 'live' | 'soon'
+  platforms: string
+  blurb: string
+  site: AppLink
+  stores?: AppLink[]
+}
+
+// Live = public on the App Store / Google Play (checked 2026-12-22).
+const PRODUCTS: Product[] = [
+  {
+    name: 'NoRummage',
+    status: 'live',
+    platforms: 'iOS & Android',
+    blurb:
+      'Home and storage inventory: print QR labels, snap what’s inside each box, and find anything in the garage, attic or storage unit in seconds.',
+    site: { label: 'norummage.com', href: 'https://norummage.com' },
+    stores: [
+      { label: 'App Store', href: 'https://apps.apple.com/us/app/norummage-home-inventory/id6738139909' },
+      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.mymetrixllc.ustor' },
+    ],
+  },
+  {
+    name: 'PetLoo',
+    status: 'live',
+    platforms: 'iOS & Android',
+    blurb:
+      'One shared pet care log for the whole household: meals, walks, potty breaks and meds, so nobody has to ask “did anyone feed the dog?”',
+    site: { label: 'petloo.dev', href: 'https://petloo.dev' },
+    stores: [
+      { label: 'App Store', href: 'https://apps.apple.com/us/app/petloo-pet-care-log/id6839395081' },
+      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.mymetrixllc.petloo' },
+    ],
+  },
+  {
+    name: 'PinParkSpot',
+    status: 'live',
+    platforms: 'iOS',
+    blurb:
+      'Remembers where you parked, down to the garage level and bay, warns you before the meter runs out, and walks you back to the car.',
+    site: { label: 'pinparkspot.com', href: 'https://pinparkspot.com' },
+    stores: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/pinparkspot/id6744779769' }],
+  },
+  {
+    name: 'BinderTastic',
+    status: 'soon',
+    platforms: 'iPad, iPhone, Mac & web',
+    blurb: 'Binders with real tabs for PDFs, scans and handwritten notes, with Apple Pencil and full search.',
+    site: { label: 'bindertastic.com', href: 'https://bindertastic.com' },
+  },
+  {
+    name: 'ReadySetGrad',
+    status: 'soon',
+    platforms: 'iOS',
+    blurb: 'One shared family record from school papers through graduation, for parents and students.',
+    site: { label: 'readysetgrad.net', href: 'https://readysetgrad.net' },
+  },
+  {
+    name: 'Notary Run',
+    status: 'soon',
+    platforms: 'iOS, Android & web',
+    blurb: 'Bookings, calendar, clients, invoices and a white-label booking site for mobile notaries.',
+    site: { label: 'notary-run.com', href: 'https://notary-run.com' },
+  },
+  {
+    name: 'PesterPal',
+    status: 'soon',
+    platforms: 'iOS & Android',
+    blurb: 'The family app that keeps asking until it’s done: requests come back on a schedule until they’re handled.',
+    site: { label: 'pesterpal.com', href: 'https://pesterpal.com' },
+  },
+  {
+    name: 'SweetieDue',
+    status: 'soon',
+    platforms: 'iOS & Android',
+    blurb: 'Shared lists for couples and housemates where the app does the follow-up, so neither of you has to.',
+    site: { label: 'sweetiedue.com', href: 'https://sweetiedue.com' },
+  },
+  {
+    name: 'EmberBench',
+    status: 'soon',
+    platforms: 'Web, iOS & Android',
+    blurb: 'A Firebase and Firestore admin companion for developers.',
+    site: { label: 'emberbench.com', href: 'https://emberbench.com' },
+  },
+  {
+    name: 'Clown Free Days',
+    status: 'soon',
+    platforms: 'iOS & Android',
+    blurb: 'Counts the days since your last screw-up. Log it, rate it, and honk at your friends’ mistakes.',
+    site: { label: 'clowndays.com', href: 'https://clowndays.com' },
+  },
+]
+
 function BuildSurface() {
-  type Product = {
-    name: string
-    status: 'live' | 'testing'
-    blurb: string
-    links?: { label: string; href: string }[]
-  }
-
-  const products: Product[] = [
-    {
-      name: 'uStor',
-      status: 'live',
-      blurb:
-        'Storage and box organization — what’s in each box, photos, QR labels, and search. Live on iOS and Android under MyMetrix.',
-      links: [
-        { label: 'ustor.xyz', href: 'https://ustor.xyz' },
-        {
-          label: 'App Store',
-          href: 'https://apps.apple.com/app/ustor-box-organization/id6738139909',
-        },
-        {
-          label: 'Google Play',
-          href: 'https://play.google.com/store/apps/details?id=com.mymetrixllc.ustor',
-        },
-      ],
-    },
-  ]
-
-  const liveCount = products.filter((p) => p.status === 'live').length
-  const testingCount = products.filter((p) => p.status === 'testing').length
+  const live = PRODUCTS.filter((p) => p.status === 'live')
+  const soon = PRODUCTS.filter((p) => p.status === 'soon')
 
   return (
     <div className="surface">
-      <p className="surface-kicker">Products</p>
+      <p className="surface-kicker">Apps</p>
       <h2>What I’ve shipped</h2>
       <p className="surface-lead">
-        {liveCount > 0 && testingCount > 0
-          ? `${liveCount} live in the stores; ${testingCount} more under MyMetrix in testing.`
-          : liveCount > 0
-            ? 'Flagship product live in the app stores, built under MyMetrix.'
-            : 'Products under MyMetrix.'}
+        {live.length} apps live in the stores and {soon.length} more on the way,
+        all built under MyMetrix.
       </p>
-      {products.map((p) => (
-        <article
-          key={p.name}
-          className={`build-card ${p.status === 'testing' ? 'muted' : ''}`}
-        >
-          <p className="surface-kicker">
-            {p.status === 'live' ? 'Live · iOS & Android' : 'In testing'}
-          </p>
-          <h3>{p.name}</h3>
-          <p>{p.blurb}</p>
-          {p.links && p.links.length > 0 && (
+
+      <h3 className="build-heading">Live now</h3>
+      <div className="build-grid">
+        {live.map((p) => (
+          <article key={p.name} className="build-card">
+            <p className="surface-kicker">Live · {p.platforms}</p>
+            <h3>{p.name}</h3>
+            <p>{p.blurb}</p>
             <div className="surface-actions">
-              {p.links.map((link, i) => (
+              {p.stores?.map((link, i) => (
                 <a
                   key={link.href}
                   className={`os-btn ${i === 0 ? 'primary' : ''}`}
@@ -191,10 +255,31 @@ function BuildSurface() {
                   {link.label}
                 </a>
               ))}
+              <a className="os-btn" href={p.site.href} target="_blank" rel="noreferrer">
+                {p.site.label} ↗
+              </a>
             </div>
-          )}
-        </article>
-      ))}
+          </article>
+        ))}
+      </div>
+
+      <h3 className="build-heading">Coming soon</h3>
+      <div className="build-grid compact">
+        {soon.map((p) => (
+          <a
+            key={p.name}
+            className="build-card muted build-link"
+            href={p.site.href}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <p className="surface-kicker">{p.platforms}</p>
+            <h3>{p.name}</h3>
+            <p>{p.blurb}</p>
+            <span className="build-site">Visit {p.site.label} ↗</span>
+          </a>
+        ))}
+      </div>
     </div>
   )
 }
@@ -248,7 +333,7 @@ function MetrixSurface() {
       <h2>MyMetrix</h2>
       <p className="surface-lead">
         Fractional CFO and CTO leadership for growing businesses, plus the
-        apps Gary builds and ships — uStor, ReadySetGrad and more. This site is
+        apps Gary builds and ships: NoRummage, PetLoo, PinParkSpot and more on the way. This site is
         the personal desk; MyMetrix is the company.
       </p>
       <div className="surface-actions">
@@ -294,7 +379,7 @@ function MailSurface() {
   return (
     <div className="surface">
       <p className="surface-kicker">Contact</p>
-      <h2>Mail</h2>
+      <h2>Get in touch</h2>
       <p className="surface-lead">
         Email works best. Use the form below, or write directly.
       </p>

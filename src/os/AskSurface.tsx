@@ -27,7 +27,7 @@ const PROMPTS: { label: string; q: string }[] = [
   { label: 'Board work', q: 'board' },
   { label: 'CFO side', q: 'cfo' },
   { label: 'CTO side', q: 'cto' },
-  { label: 'uStor', q: 'ustor' },
+  { label: 'Apps', q: 'apps' },
   { label: 'Photos', q: 'photos' },
   { label: 'Arcade', q: 'arcade' },
   { label: 'Contact', q: 'contact' },

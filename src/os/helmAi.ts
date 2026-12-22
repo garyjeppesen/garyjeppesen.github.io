@@ -38,21 +38,21 @@ const rules: Rule[] = [
   {
     test: (q) => /\b(cfo|finance|budget|treasury|audit|payroll)\b/.test(q),
     reply: {
-      text: "On the finance side: he’s CFO for one of Florida’s largest school districts — budget, treasury, payroll, audit, purchasing. Before that, CFO/COO roles in private industry. Opening Dual.",
+      text: "On the finance side: he’s CFO for one of Florida’s largest school districts — budget, treasury, payroll, audit, purchasing. Before that, CFO/COO roles in private industry. Opening Roles.",
       open: ['dual'],
     },
   },
   {
     test: (q) => /\b(cto|tech|software|developer|code|devops|ai)\b/.test(q),
     reply: {
-      text: "On the tech side: he still develops, has led product teams, and worked on payments platforms used by tens of thousands of merchants. Opening Dual and Build.",
+      text: "On the tech side: he still develops, has led product teams, and worked on payments platforms used by tens of thousands of merchants. Opening Roles and Apps.",
       open: ['dual', 'build'],
     },
   },
   {
-    test: (q) => /\b(ustor|app|shipped|store|product)\b/.test(q),
+    test: (q) => /\b(apps?|norummage|petloo|pinparkspot|bindertastic|ustor|shipped|store|products?)\b/.test(q),
     reply: {
-      text: "uStor is live on iOS and Android — a box and storage organization app under MyMetrix. Opening Build.",
+      text: "Three apps are live in the stores: NoRummage (home and storage inventory), PetLoo (shared pet care log) and PinParkSpot (find your parked car), with more on the way. Opening Apps.",
       open: ['build'],
     },
   },
@@ -66,7 +66,7 @@ const rules: Rule[] = [
   {
     test: (q) => /\b(contact|email|reach|hire|talk|meeting|calendar)\b/.test(q),
     reply: {
-      text: "You can reach him at gary@mymetrix.co, or use the contact form. Opening Mail.",
+      text: "You can reach him at gary@mymetrix.co, or use the contact form. Opening Contact.",
       open: ['mail'],
     },
   },
@@ -80,7 +80,7 @@ const rules: Rule[] = [
   {
     test: (q) => /\b(payment|fintech|fiserv|tsys|bin|merchant)\b/.test(q),
     reply: {
-      text: "He spent over a decade in payments — BIN setups with Fiserv and TSYS, gateways, underwriting and onboarding. Details are in Ledger and on his resume.",
+      text: "He spent over a decade in payments — BIN setups with Fiserv and TSYS, gateways, underwriting and onboarding. Details are in Career and on his resume.",
       open: ['ledger', 'resume'],
     },
   },
@@ -128,7 +128,7 @@ const rules: Rule[] = [
   {
     test: (q) => /\b(help|commands?|what can)\b/.test(q),
     reply: {
-      text: "Ask about his resume, board work, CFO or CTO background, uStor, MyMetrix, Photos, LinkedIn, Arcade, Settings, or how to get in touch. Press ⌘K to jump apps.",
+      text: "Ask about his resume, board work, CFO or CTO background, his apps, MyMetrix, Photos, LinkedIn, Arcade, Settings, or how to get in touch. Press ⌘K to jump apps.",
     },
   },
   {
@@ -147,7 +147,7 @@ const rules: Rule[] = [
 ]
 
 const fallback: HelmReply = {
-  text: "Ask about Gary’s resume, board interests, CFO/CTO background, uStor, MyMetrix, Photos, Arcade, or how to contact him. Or type help.",
+  text: "Ask about Gary’s resume, board interests, CFO/CTO background, apps, MyMetrix, Photos, Arcade, or how to contact him. Or type help.",
 }
 
 export function askHelm(input: string): HelmReply {
