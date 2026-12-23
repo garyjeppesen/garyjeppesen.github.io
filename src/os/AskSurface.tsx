@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { askHelm, streamText } from './helmAi'
+import { askHelm, STARTER_FOLLOW, streamText } from './helmAi'
 import { useOs } from './OsContext'
-import type { AppId } from './types'
+import { APPS, type AppId } from './types'
 
 type Msg = {
   role: 'user' | 'helm'
   text: string
   meta?: string
   opened?: AppId[]
+  follow?: string[]
 }
 
 const THINK_STEPS = [
@@ -18,20 +19,10 @@ const THINK_STEPS = [
 
 const STARTER: Msg = {
   role: 'helm',
-  text: "Hi — ask about Gary’s background, board interests, products, Photos, Arcade, or how to get in touch. Press ⌘K to jump apps.",
+  text: 'Hi. Ask me anything about Gary: his current CFO role, results, public-company and SOX work, M&A, payments, technology and apps, education, the work he’s looking for, or how to reach him. Pick a question below or type your own.',
   meta: 'ready',
+  follow: STARTER_FOLLOW,
 }
-
-const PROMPTS: { label: string; q: string }[] = [
-  { label: 'Resume', q: 'resume' },
-  { label: 'Board work', q: 'board' },
-  { label: 'CFO side', q: 'cfo' },
-  { label: 'CTO side', q: 'cto' },
-  { label: 'Apps', q: 'apps' },
-  { label: 'Photos', q: 'photos' },
-  { label: 'Arcade', q: 'arcade' },
-  { label: 'Contact', q: 'contact' },
-]
 
 export function AskSurface() {
   const { openApp } = useOs()
@@ -77,7 +68,6 @@ export function AskSurface() {
             role: 'helm',
             text: soFar,
             meta: 'replying',
-            opened: reply.open,
           }
           return copy
         })
@@ -93,12 +83,9 @@ export function AskSurface() {
         ...last,
         meta: `${ms}ms`,
         opened: reply.open,
+        follow: reply.follow,
       }
       return copy
-    })
-
-    reply.open?.forEach((id: AppId, i) => {
-      window.setTimeout(() => openApp(id), 280 + i * 220)
     })
     setBusy(false)
   }
@@ -120,9 +107,6 @@ export function AskSurface() {
         </div>
       </div>
 
-      <div className="ask-context">
-        <span>Topics: resume · finance · tech · products · photos · arcade · contact</span>
-      </div>
 
       <div className="ask-stream">
         {msgs.map((m, i) => (
@@ -135,8 +119,21 @@ export function AskSurface() {
             </div>
             <p>{m.text || (busy && i === msgs.length - 1 ? '' : '')}</p>
             {m.opened && m.opened.length > 0 && m.text && (
-              <div className="ask-opened">
-                opened {m.opened.join(', ')}
+              <div className="ask-open-row">
+                {m.opened.map((id) => (
+                  <button key={id} type="button" onClick={() => openApp(id)}>
+                    Open {APPS[id].title} →
+                  </button>
+                ))}
+              </div>
+            )}
+            {i === msgs.length - 1 && !busy && m.follow && m.follow.length > 0 && (
+              <div className="ask-chips ask-follow">
+                {m.follow.map((q) => (
+                  <button key={q} type="button" onClick={() => void run(q)}>
+                    {q}
+                  </button>
+                ))}
               </div>
             )}
           </div>
@@ -154,18 +151,11 @@ export function AskSurface() {
         <div ref={endRef} />
       </div>
 
-      <div className="ask-chips">
-        {PROMPTS.map((c) => (
-          <button key={c.q} type="button" onClick={() => void run(c.q)} disabled={busy}>
-            {c.label}
-          </button>
-        ))}
-      </div>
       <form className="ask-form" onSubmit={onSubmit}>
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask a question…"
+          placeholder="Ask anything about Gary…"
           aria-label="Ask"
           disabled={busy}
         />

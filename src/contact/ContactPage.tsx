@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { EMAIL, LINKEDIN_URL } from '../os/types'
 import { CONTACT_TOPICS, sendContact } from './send'
+import { loadPrefs } from '../os/prefs'
 import './contact.css'
 
 export function ContactPage() {
@@ -24,7 +25,7 @@ export function ContactPage() {
   }
 
   return (
-    <div className="cp">
+    <div className={`cp ${loadPrefs().theme === 'night' ? '' : 'cp-light'}`}>
       <header className="cp-top">
         <a className="cp-brand" href="/">
           <span aria-hidden="true">✦</span> JeppOS

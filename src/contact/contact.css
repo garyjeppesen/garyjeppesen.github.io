@@ -128,3 +128,22 @@
 @media (max-width: 760px) {
   .cp-main, .cp-row { grid-template-columns: 1fr; }
 }
+
+/* Light theme (the desktop default); the dark look is kept for the night theme. */
+.cp.cp-light {
+  --cp-bg: #f4f6f9;
+  --cp-ink: #142033;
+  --cp-soft: rgba(20, 32, 51, 0.75);
+  --cp-muted: rgba(20, 32, 51, 0.55);
+  --cp-line: rgba(20, 32, 51, 0.14);
+  --cp-accent: #0f8f83;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(61, 214, 198, 0.14), transparent 60%),
+    radial-gradient(50rem 40rem at -10% 110%, rgba(255, 122, 69, 0.08), transparent 60%),
+    var(--cp-bg);
+}
+.cp.cp-light .cp-card { background: #fff; box-shadow: 0 24px 60px rgba(20, 32, 51, 0.1); }
+.cp.cp-light .cp-form input,
+.cp.cp-light .cp-form select,
+.cp.cp-light .cp-form textarea { background: #fff; }
+.cp.cp-light .cp-btn { color: #fff; }

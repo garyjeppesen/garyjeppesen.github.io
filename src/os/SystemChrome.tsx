@@ -115,12 +115,14 @@ function AiLoadCard({
 }
 
 function SessionCard({
+  openApp,
   returning,
   uptime,
   visits,
   bestLabel,
   cardRef,
 }: {
+  openApp: (id: 'mail') => void
   returning: boolean
   uptime: number
   visits: number
@@ -166,7 +168,14 @@ function SessionCard({
         </li>
         <li>
           <em>Contact</em>
-          <a className="sys-link" href="/contact">
+          <a
+            className="sys-link"
+            href="/contact"
+            onClick={(e) => {
+              e.preventDefault()
+              openApp('mail')
+            }}
+          >
             Send a note →
           </a>
         </li>
@@ -176,7 +185,7 @@ function SessionCard({
 }
 
 export function SystemRail() {
-  const { windows } = useOs()
+  const { windows, openApp } = useOs()
   const { visits, returning } = useVisitStats()
   const [uptime, setUptime] = useState(0)
   const [best, setBest] = useState(() => getBestHighScore())
@@ -289,6 +298,7 @@ export function SystemRail() {
 
   const sessionCard = (
     <SessionCard
+      openApp={openApp}
       returning={returning}
       uptime={uptime}
       visits={visits}
