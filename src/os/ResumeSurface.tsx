@@ -108,7 +108,7 @@ export function ResumeSurface() {
             </div>
             <p>
               Executive team of an Inc. 5000 payments company. Helped grow revenue
-              from $10M to $60M, worked on 24 acquisitions and mergers, set up Fiserv
+              from $10 million to $60 million, worked on 24 acquisitions and mergers, set up Fiserv
               and TSYS processing platforms, raised support productivity 225% and cut
               customer attrition from 39% to 14%.
             </p>
