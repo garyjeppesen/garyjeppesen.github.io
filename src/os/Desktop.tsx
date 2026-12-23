@@ -2,6 +2,8 @@ import { AnimatePresence } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { BootGate } from './Boot'
 import { NeuralField } from './NeuralField'
+import { SeasonalField } from './SeasonalField'
+import { activeEffect } from './seasons'
 import { useOs } from './OsContext'
 import { usePrefs } from './PrefsContext'
 import { Spotlight } from './Spotlight'
@@ -15,6 +17,7 @@ import { WindowFrame } from './WindowFrame'
 export function Desktop() {
   const { booted, windows, openApp, restore, time, setTime } = useOs()
   const { prefs } = usePrefs()
+  const seasonal = activeEffect(prefs.seasonal)
   const [dateStr, setDateStr] = useState('')
   const dockRef = useRef<HTMLElement>(null)
   const [dockEdges, setDockEdges] = useState({ start: false, end: false })
@@ -76,7 +79,11 @@ export function Desktop() {
   return (
     <WeatherProvider>
     <div className={`desktop ${booted ? 'is-live' : ''}`}>
-      {prefs.neuralField && <NeuralField active={booted} />}
+      {seasonal ? (
+        <SeasonalField effect={seasonal} active={booted} />
+      ) : (
+        prefs.neuralField && <NeuralField active={booted} />
+      )}
       <div className="desktop-glow" aria-hidden />
       <div className="desktop-glow secondary" aria-hidden />
       <div className="desktop-grid" aria-hidden />
@@ -116,23 +123,6 @@ export function Desktop() {
       {booted && <SystemRail />}
 
       <div className="desktop-stage">
-        {booted && windows.length === 0 && (
-          <div className="desktop-empty">
-            <div className="desktop-empty-card">
-              <p className="surface-kicker">Desktop</p>
-              <h2>Nothing open yet</h2>
-              <p>Pick something from the dock, press ⌘K, or open Ask.</p>
-              <button
-                type="button"
-                className="os-btn primary"
-                onClick={() => openApp('ask')}
-              >
-                Open Ask
-              </button>
-            </div>
-          </div>
-        )}
-
         <AnimatePresence>
           {windows.map((w) => (
             <WindowFrame key={w.instanceId} win={w} />

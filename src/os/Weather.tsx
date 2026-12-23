@@ -253,7 +253,10 @@ export function WeatherCard() {
 
             <div className="weather-main">
               <div className="weather-temp-block">
-                <div className="weather-temp">{data.temp}°</div>
+                <div className="weather-temp">
+                  {data.temp}
+                  <span className="weather-deg">°</span>
+                </div>
                 <div className="weather-desc">{data.description}</div>
               </div>
               <img

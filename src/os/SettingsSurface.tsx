@@ -1,8 +1,13 @@
 import { usePrefs } from './PrefsContext'
 import type { DeskTheme } from './prefs'
+import { EFFECT_LABELS, SEASONS, seasonFor, type SeasonalPref } from './seasons'
 
 export function SettingsSurface() {
   const { prefs, setPref } = usePrefs()
+
+  const now = seasonFor()
+  const nowText = now ? `Now: ${EFFECT_LABELS[now.effect].toLowerCase()} for ${now.label}.` : 'Nothing is scheduled right now.'
+  const upcoming = SEASONS.map((s) => s.label).join(', ')
 
   function setTheme(theme: DeskTheme) {
     setPref('theme', theme)
@@ -13,8 +18,8 @@ export function SettingsSurface() {
       <p className="surface-kicker">JeppOS</p>
       <h2>Settings</h2>
       <p className="surface-lead">
-        Desktop look and performance. Effects stay off by default so everyday
-        machines stay smooth.
+        Desktop look and effects. Seasonal effects follow the calendar; the
+        heavier effects stay off unless you turn them on.
       </p>
 
       <ul className="settings-list">
@@ -44,8 +49,31 @@ export function SettingsSurface() {
         </li>
         <li>
           <div className="settings-copy">
+            <strong>Seasonal effects</strong>
+            <span>
+              Changes with the calendar: {upcoming}. {nowText} Pick one to preview it, or turn
+              them off.
+            </span>
+          </div>
+          <select
+            className="settings-select"
+            aria-label="Seasonal effects"
+            value={prefs.seasonal}
+            onChange={(e) => setPref('seasonal', e.target.value as SeasonalPref)}
+          >
+            <option value="auto">Auto (by date)</option>
+            <option value="off">Off</option>
+            {Object.entries(EFFECT_LABELS).map(([id, label]) => (
+              <option key={id} value={id}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </li>
+        <li>
+          <div className="settings-copy">
             <strong>Neural field</strong>
-            <span>Animated particle backdrop behind the desktop.</span>
+            <span>Animated particle backdrop, shown when no seasonal effect is on.</span>
           </div>
           <button
             type="button"

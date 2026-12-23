@@ -106,7 +106,7 @@ export const APPS: Record<AppId, AppMeta> = {
     title: 'Settings',
     subtitle: 'Desktop preferences',
     icon: 'settings',
-    defaultSize: { w: 480, h: 460 },
+    defaultSize: { w: 620, h: 560 },
   },
 }
 

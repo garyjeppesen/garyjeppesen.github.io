@@ -142,7 +142,7 @@ function placeWindow(appId: AppId, index: number) {
 
   // Reading-heavy windows open centred on the whole screen, over the side panels
   // (the panels sit beneath windows), instead of squeezed between them.
-  const wide: Partial<Record<AppId, number>> = { ledger: 0.7, resume: 0.62, build: 0.66, arcade: 0.8 }
+  const wide: Partial<Record<AppId, number>> = { ledger: 0.7, resume: 0.62, build: 0.66, arcade: 0.8, settings: 0.5 }
   const frac = wide[appId]
   if (frac) {
     const h = clamp(Math.min(meta.defaultSize.h, workH * 0.94), 280, workH)

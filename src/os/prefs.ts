@@ -1,15 +1,20 @@
+import { isSeasonalPref, type SeasonalPref } from './seasons'
+
 export type DeskTheme = 'desk' | 'night'
 
 export type JepposPrefs = {
   neuralField: boolean
   glassBlur: boolean
   theme: DeskTheme
+  /** Seasonal backdrop: 'auto' follows the calendar, 'off', or one effect to preview. */
+  seasonal: SeasonalPref
 }
 
 export const PREFS_DEFAULT: JepposPrefs = {
   neuralField: false,
   glassBlur: false,
   theme: 'desk',
+  seasonal: 'auto',
 }
 
 const KEY = 'jeppos.prefs'
@@ -27,6 +32,7 @@ export function loadPrefs(): JepposPrefs {
       neuralField: Boolean(parsed.neuralField),
       glassBlur: Boolean(parsed.glassBlur),
       theme: parseTheme(parsed.theme),
+      seasonal: isSeasonalPref(parsed.seasonal) ? parsed.seasonal : 'auto',
     }
   } catch {
     return { ...PREFS_DEFAULT }
