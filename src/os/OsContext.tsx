@@ -103,10 +103,10 @@ function placeWindow(appId: AppId, index: number) {
       h: Math.min(meta.defaultSize.h, workH * 0.62),
     },
     ledger: {
-      x: baseX + stepX,
-      y: baseY + 12,
-      w: Math.min(meta.defaultSize.w, workW * 0.45),
-      h: Math.min(meta.defaultSize.h, workH * 0.62),
+      x: baseX + stepX * 0.6,
+      y: baseY + 8,
+      w: Math.min(meta.defaultSize.w, workW * 0.82),
+      h: Math.min(meta.defaultSize.h, workH * 0.92),
     },
     metrix: {
       x: baseX + stepX,
@@ -138,6 +138,21 @@ function placeWindow(appId: AppId, index: number) {
       w: Math.min(meta.defaultSize.w, workW * 0.4),
       h: Math.min(meta.defaultSize.h, workH * 0.55),
     },
+  }
+
+  // Reading-heavy windows open centred on the whole screen, over the side panels
+  // (the panels sit beneath windows), instead of squeezed between them.
+  const wide: Partial<Record<AppId, number>> = { ledger: 0.7, resume: 0.62, build: 0.66, arcade: 0.8 }
+  const frac = wide[appId]
+  if (frac) {
+    const h = clamp(Math.min(meta.defaultSize.h, workH * 0.94), 280, workH)
+    if (stageLeft === 0) {
+      // Tablets and unfolded foldables (720-959px): use nearly the whole width.
+      return { x: pad, y: pad, w: Math.round(Math.max(360, workW)), h: Math.round(h) }
+    }
+    // Laptops and landscape iPads: wide, centred on the screen.
+    const w = Math.max(360, Math.min(meta.defaultSize.w, (vw - pad * 2) * frac))
+    return { x: Math.round((vw - w) / 2 - stageLeft), y: pad, w: Math.round(w), h: Math.round(h) }
   }
 
   const preset = slots[appId]

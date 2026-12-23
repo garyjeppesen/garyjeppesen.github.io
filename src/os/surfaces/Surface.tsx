@@ -224,49 +224,67 @@ function LedgerSurface() {
       <p className="surface-kicker">Background</p>
       <h2>Enterprise finance and technology leadership</h2>
       <p className="surface-lead">
-        CFO and CTO experience across public companies, a fast-growing payments
-        business and a 13,000-person organization. Available as a fractional
+        30+ years as CFO, COO and CTO, most recently CFO of a $1.8 billion
+        organization with 12,000 employees. Public-company SEC reporting and SOX,
+        payments platforms, and 24 acquisitions. Available as a fractional
         executive or for defined projects, for companies in the $5–50 billion
         range.
       </p>
       <div className="ledger-grid">
         <article>
           <p className="surface-kicker">01 / Finance</p>
-          <h3>CFO at enterprise scale</h3>
+          <h3>CFO of a $1.8 billion organization</h3>
           <p>
-            Chief Financial Officer of a 13,000-employee organization with 130
-            sites: budget, treasury, payroll, audit and purchasing, reporting to
-            an elected board and the public. MBA in Finance.
+            CFO of Pinellas County Schools, Florida’s ninth-largest school
+            district: 12,000 employees and 124 schools. Leads budgeting and
+            forecasting, accounting and reporting, payroll, purchasing, treasury,
+            investments and debt, and is the district’s financial voice with the
+            board, auditors and rating agencies, including a $225 million annual
+            note program.
           </p>
         </article>
         <article>
-          <p className="surface-kicker">02 / Public company</p>
+          <p className="surface-kicker">02 / Transformation</p>
+          <h3>$76.8 million in recurring savings</h3>
+          <p>
+            Led right-sizing through declining enrollment: about 1,425 positions
+            and $76.8 million in recurring costs over two budgets. Cut the finance
+            division’s own costs 15%, moved 44 schools to shared finance services
+            with nearly half the staff, and automated cash posting, approvals and
+            budget reporting. Nearly half the finance team now uses AI every day.
+          </p>
+        </article>
+        <article>
+          <p className="surface-kicker">03 / Public company</p>
           <h3>SEC reporting and SOX</h3>
           <p>
-            Prepared and reviewed SEC filings at a publicly traded timeshare and
-            land development company, including the accounting for interest rate
-            swaps and mortgage-backed securitizations, and cut the monthly close
-            from 25 days to under 10. Later built the SOX 404 IT controls at
-            Mandalay Resort Group, a $2.5 billion public company.
+            VP of Finance and Reporting at a publicly traded timeshare and land
+            development company: SEC filings, accounting for swaps and
+            mortgage-backed securitizations, and a monthly close cut from 25 days
+            to under 10. Then Senior IT Auditor at Mandalay Resort Group, a $2.5
+            billion public company, building its SOX 404 IT controls. Former CISA.
           </p>
         </article>
         <article>
-          <p className="surface-kicker">03 / Growth &amp; M&amp;A</p>
-          <h3>$10M to $100M, 24 deals</h3>
+          <p className="surface-kicker">04 / Growth &amp; M&amp;A</p>
+          <h3>$10M to $60M, 24 deals</h3>
           <p>
-            As COO and CTO of an Inc. 5000 payments company with 500+ employees,
-            helped grow revenue from $10 million to $100 million, and closed and
-            integrated 24 acquisitions and mergers.
+            CFO, then COO and CTO, of an Inc. 5000 payments company. Helped grow
+            revenue from $10 million to $60 million and worked on 24 acquisitions
+            and mergers, leading the systems and operations integration.
           </p>
         </article>
         <article>
-          <p className="surface-kicker">04 / Payments &amp; technology</p>
-          <h3>Platforms, controls and data</h3>
+          <p className="surface-kicker">05 / Payments &amp; technology</p>
+          <h3>Platforms at scale</h3>
           <p>
-            Built full-service card processing platforms on Fiserv and TSYS, led
-            PCI and SOC compliance, and ran the data warehouse and dashboards the
-            business was managed by. Still writes code: three apps live in the
-            app stores.
+            Built full-service card processing platforms on Fiserv and TSYS, used
+            by 40,000+ merchants, and led product and engineering on
+            customer-facing platforms with millions of end users. The data and
+            support systems around them lifted staff productivity 225% and cut
+            customer attrition from 39% to 14%, worth $1.5 million a year. Still
+            writes code: three apps live in the app stores, and dozens more built
+            for clients.
           </p>
         </article>
       </div>

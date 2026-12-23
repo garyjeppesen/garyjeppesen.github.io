@@ -74,9 +74,9 @@ export function ResumeSurface() {
         <section className="resume-section">
           <h2>Summary</h2>
           <p>
-            Finance and technology executive with 25+ years as CFO, COO and CTO:
-            enterprise-scale finance, public-company SEC reporting and SOX, payments
-            platforms, and 24 acquisitions. I still write software. Available for
+            Finance and technology executive with 30+ years as CFO, COO and CTO:
+            CFO of a $1.8 billion organization, public-company SEC reporting and
+            SOX, payments platforms, and 24 acquisitions. I still write software. Available for
             fractional CFO/CTO roles, defined projects, and board or advisory seats.
           </p>
         </section>
@@ -90,28 +90,33 @@ export function ResumeSurface() {
               <span>Pinellas County Schools · Florida</span>
             </div>
             <p>
-              Finance, budget, treasury, payroll, audit, and purchasing for one of
-              Florida’s largest school districts — 80,000+ students, 13,000 employees,
-              130 schools — under real budget pressure and public accountability.
+              CFO of Florida’s ninth-largest school district since 2024: a $1.8
+              billion organization with 12,000 employees and 124 schools. Led
+              right-sizing that removed about 1,425 positions and $76.8 million in
+              recurring costs, cut finance division costs 15%, centralized finance
+              for 44 schools with nearly half the staff, automated cash posting and
+              approvals, and brought AI into daily use across the finance team.
+              Financial lead with the board, auditors and rating agencies, including
+              the $225 million annual tax anticipation notes.
             </p>
           </div>
 
           <div className="resume-job">
             <div className="resume-job-head">
-              <h3>COO / CTO</h3>
-              <span>MiCamp Solutions · payments</span>
+              <h3>CFO, then COO / CTO</h3>
+              <span>MiCamp Solutions · payments · 2013–2023</span>
             </div>
             <p>
-              Executive team of an Inc. 5000 payments company with 500+ employees.
-              Helped grow revenue from $10M to $100M, closed and integrated 24
-              acquisitions and mergers, set up Fiserv and TSYS processing platforms,
-              and led PCI and SOC compliance.
+              Executive team of an Inc. 5000 payments company. Helped grow revenue
+              from $10M to $60M, worked on 24 acquisitions and mergers, set up Fiserv
+              and TSYS processing platforms, raised support productivity 225% and cut
+              customer attrition from 39% to 14%.
             </p>
           </div>
 
           <div className="resume-job">
             <div className="resume-job-head">
-              <h3>Senior Auditor, Internal Audit</h3>
+              <h3>Senior IT Auditor</h3>
               <span>Mandalay Resort Group · $2.5B public company</span>
             </div>
             <p>
@@ -123,7 +128,7 @@ export function ResumeSurface() {
 
           <div className="resume-job">
             <div className="resume-job-head">
-              <h3>VP, Finance &amp; Accounting / Controller</h3>
+              <h3>VP, Finance &amp; Reporting</h3>
               <span>MEGO Financial · public company</span>
             </div>
             <p>
@@ -209,6 +214,16 @@ export function ResumeSurface() {
             <li>
               <strong>MyMetrix</strong> — software studio & consulting
             </li>
+          </ul>
+        </section>
+
+        <section className="resume-section">
+          <h2>Education &amp; certifications</h2>
+          <ul className="resume-list">
+            <li>MBA, Finance &amp; Economics · University of Nevada, Las Vegas</li>
+            <li>BS, Business Administration, Economics · University of Montana</li>
+            <li>Certified Information Systems Auditor (CISA), previously held</li>
+            <li>In progress: Certified Public Finance Officer (CPFO), Certified Management Accountant (CMA)</li>
           </ul>
         </section>
 

@@ -57,7 +57,7 @@ export const APPS: Record<AppId, AppMeta> = {
     title: 'Career',
     subtitle: 'Background',
     icon: 'ledger',
-    defaultSize: { w: 620, h: 560 },
+    defaultSize: { w: 900, h: 760 },
   },
   metrix: {
     id: 'metrix',

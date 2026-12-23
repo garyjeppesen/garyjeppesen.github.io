@@ -31,14 +31,14 @@ const rules: Rule[] = [
   {
     test: (q) => /\b(board|advisory|director)\b/.test(q),
     reply: {
-      text: "Gary is open to board and advisory seats, plus fractional CFO/CTO and project work. He’s been a CFO, COO and CTO: enterprise-scale finance, public-company SEC reporting and SOX, payments, and 24 acquisitions. Opening his resume.",
+      text: "Gary is open to board and advisory seats, plus fractional CFO/CTO and project work. He’s been a CFO, COO and CTO: CFO of a $1.8 billion organization, public-company SEC reporting and SOX, payments, and 24 acquisitions. Opening his resume.",
       open: ['resume'],
     },
   },
   {
     test: (q) => /\b(cfo|finance|budget|treasury|audit|payroll)\b/.test(q),
     reply: {
-      text: "On the finance side: he’s CFO of a 13,000-employee organization with 130 sites (one of Florida’s largest school districts), running budget, treasury, payroll, audit and purchasing. Before that, CFO/COO roles in private industry. Opening Roles.",
+      text: "On the finance side: he’s CFO of Pinellas County Schools, a $1.8 billion organization with 12,000 employees, where he led $76.8 million in recurring savings. Before that, CFO, COO and CTO roles in payments and public companies. Opening Roles.",
       open: ['dual'],
     },
   },

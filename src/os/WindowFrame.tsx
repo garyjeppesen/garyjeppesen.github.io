@@ -110,10 +110,11 @@ export function WindowFrame({ win }: { win: OsWindow }) {
     }
     const stage = stageRect()
     setSaved({ x: win.x, y: win.y, w: win.w, h: win.h })
-    move(win.instanceId, 8, 8)
+    // Maximize to the full screen width (over the side panels), not just the gap between them.
+    move(win.instanceId, 8 - stage.left, 8)
     resize(
       win.instanceId,
-      Math.max(360, stage.width - 16),
+      Math.max(360, window.innerWidth - 16),
       Math.max(280, stage.height - 16),
     )
   }
