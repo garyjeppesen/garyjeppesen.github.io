@@ -10,13 +10,19 @@ const GROUND_Y = H - 52
 const EXPLOSION_MAX_R = 38
 const IMPACT_KILL_R = 14
 const BLAST_KILL_FRACTION = 0.6
-const INTERCEPTOR_SPEED = 9.2
+const INTERCEPTOR_SPEED = 7.4
 
 /** Early waves crawl; later waves ramp hard. */
 function waveSpeed(wave: number): number {
   const base = 0.36 + (wave - 1) * 0.12
   const late = Math.max(0, wave - 5) * 0.1
   return Math.min(2.7, base + late)
+}
+
+/** Each missile gets its own speed: some crawl, some rush. The spread widens in later waves. */
+function missileSpeedFactor(wave: number): number {
+  const spread = Math.min(0.55, 0.3 + wave * 0.03)
+  return 1 - spread + Math.random() * spread * 2
 }
 
 function waveMissileCount(wave: number): number {
@@ -194,7 +200,7 @@ function spawnEnemy(s: Snap, fromX?: number, fromY?: number, target?: { x: numbe
   const tgt = target ?? pickTarget(s)
   const x = fromX ?? Math.random() * (W - 40) + 20
   const y = fromY ?? -8
-  const spd = waveSpeed(s.wave)
+  const spd = waveSpeed(s.wave) * missileSpeedFactor(s.wave)
   const dx = tgt.x - x
   const dy = tgt.y - y
   const len = Math.hypot(dx, dy) || 1

@@ -130,21 +130,18 @@ type AppLink = { label: string; href: string }
 
 type Product = {
   name: string
-  status: 'live' | 'soon'
   platforms: string
   blurb: string
   site: AppLink
-  stores?: AppLink[]
+  stores: AppLink[]
 }
 
-// Live = public on the App Store / Google Play (checked 2026-12-22).
+// Our own apps that are public on the App Store / Google Play (checked 2026-12-22).
 const PRODUCTS: Product[] = [
   {
     name: 'NoRummage',
-    status: 'live',
     platforms: 'iOS & Android',
-    blurb:
-      'Home and storage inventory: print QR labels, snap what’s inside each box, and find anything in the garage, attic or storage unit in seconds.',
+    blurb: 'Know what’s in every box. Label it, take a photo, and search for it when you need it.',
     site: { label: 'norummage.com', href: 'https://norummage.com' },
     stores: [
       { label: 'App Store', href: 'https://apps.apple.com/us/app/norummage-home-inventory/id6738139909' },
@@ -153,10 +150,8 @@ const PRODUCTS: Product[] = [
   },
   {
     name: 'PetLoo',
-    status: 'live',
     platforms: 'iOS & Android',
-    blurb:
-      'One shared pet care log for the whole household: meals, walks, potty breaks and meds, so nobody has to ask “did anyone feed the dog?”',
+    blurb: 'A shared log for feeding, walks and meds, so everyone in the house knows what’s been done.',
     site: { label: 'petloo.dev', href: 'https://petloo.dev' },
     stores: [
       { label: 'App Store', href: 'https://apps.apple.com/us/app/petloo-pet-care-log/id6839395081' },
@@ -165,86 +160,33 @@ const PRODUCTS: Product[] = [
   },
   {
     name: 'PinParkSpot',
-    status: 'live',
     platforms: 'iOS',
-    blurb:
-      'Remembers where you parked, down to the garage level and bay, warns you before the meter runs out, and walks you back to the car.',
+    blurb: 'Saves where you parked and reminds you before the meter runs out.',
     site: { label: 'pinparkspot.com', href: 'https://pinparkspot.com' },
     stores: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/pinparkspot/id6744779769' }],
-  },
-  {
-    name: 'BinderTastic',
-    status: 'soon',
-    platforms: 'iPad, iPhone, Mac & web',
-    blurb: 'Binders with real tabs for PDFs, scans and handwritten notes, with Apple Pencil and full search.',
-    site: { label: 'bindertastic.com', href: 'https://bindertastic.com' },
-  },
-  {
-    name: 'ReadySetGrad',
-    status: 'soon',
-    platforms: 'iOS',
-    blurb: 'One shared family record from school papers through graduation, for parents and students.',
-    site: { label: 'readysetgrad.net', href: 'https://readysetgrad.net' },
-  },
-  {
-    name: 'Notary Run',
-    status: 'soon',
-    platforms: 'iOS, Android & web',
-    blurb: 'Bookings, calendar, clients, invoices and a white-label booking site for mobile notaries.',
-    site: { label: 'notary-run.com', href: 'https://notary-run.com' },
-  },
-  {
-    name: 'PesterPal',
-    status: 'soon',
-    platforms: 'iOS & Android',
-    blurb: 'The family app that keeps asking until it’s done: requests come back on a schedule until they’re handled.',
-    site: { label: 'pesterpal.com', href: 'https://pesterpal.com' },
-  },
-  {
-    name: 'SweetieDue',
-    status: 'soon',
-    platforms: 'iOS & Android',
-    blurb: 'Shared lists for couples and housemates where the app does the follow-up, so neither of you has to.',
-    site: { label: 'sweetiedue.com', href: 'https://sweetiedue.com' },
-  },
-  {
-    name: 'EmberBench',
-    status: 'soon',
-    platforms: 'Web, iOS & Android',
-    blurb: 'A Firebase and Firestore admin companion for developers.',
-    site: { label: 'emberbench.com', href: 'https://emberbench.com' },
-  },
-  {
-    name: 'Clown Free Days',
-    status: 'soon',
-    platforms: 'iOS & Android',
-    blurb: 'Counts the days since your last screw-up. Log it, rate it, and honk at your friends’ mistakes.',
-    site: { label: 'clowndays.com', href: 'https://clowndays.com' },
   },
 ]
 
 function BuildSurface() {
-  const live = PRODUCTS.filter((p) => p.status === 'live')
-  const soon = PRODUCTS.filter((p) => p.status === 'soon')
-
   return (
     <div className="surface">
       <p className="surface-kicker">Apps</p>
-      <h2>What I’ve shipped</h2>
+      <h2>What we’ve built</h2>
       <p className="surface-lead">
-        {live.length} apps live in the stores and {soon.length} more on the way,
-        all built under MyMetrix.
+        We’ve designed and shipped dozens of apps for individuals and companies.
+        Most are in the App Store and Google Play under our clients’ names, and
+        many more are internal tools that run part or all of a business, so we
+        can’t list them here. These are our own.
       </p>
 
-      <h3 className="build-heading">Live now</h3>
       <div className="build-grid">
-        {live.map((p) => (
+        {PRODUCTS.map((p) => (
           <article key={p.name} className="build-card">
             <p className="surface-kicker">Live · {p.platforms}</p>
             <h3>{p.name}</h3>
             <p>{p.blurb}</p>
             <div className="surface-actions">
-              {p.stores?.map((link, i) => (
+              {p.stores.map((link, i) => (
                 <a
                   key={link.href}
                   className={`os-btn ${i === 0 ? 'primary' : ''}`}
@@ -260,24 +202,6 @@ function BuildSurface() {
               </a>
             </div>
           </article>
-        ))}
-      </div>
-
-      <h3 className="build-heading">Coming soon</h3>
-      <div className="build-grid compact">
-        {soon.map((p) => (
-          <a
-            key={p.name}
-            className="build-card muted build-link"
-            href={p.site.href}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <p className="surface-kicker">{p.platforms}</p>
-            <h3>{p.name}</h3>
-            <p>{p.blurb}</p>
-            <span className="build-site">Visit {p.site.label} ↗</span>
-          </a>
         ))}
       </div>
     </div>
@@ -374,9 +298,10 @@ function MetrixSurface() {
       <h2>MyMetrix</h2>
       <p className="surface-lead">
         Fractional CFO and CTO leadership and project work for enterprises and
-        growing businesses, plus the apps Gary builds and ships: NoRummage,
-        PetLoo, PinParkSpot and more on the way. This site is
-        the personal desk; MyMetrix is the company.
+        growing businesses. We also build software: dozens of apps for clients,
+        internal tools that run their businesses, and our own apps, NoRummage,
+        PetLoo and PinParkSpot. This site is the personal desk; MyMetrix is the
+        company.
       </p>
       <div className="surface-actions">
         <a

@@ -165,8 +165,8 @@ export function ResumeSurface() {
               Software, consulting, and fractional CFO/CTO work. Built and
               shipped <strong>NoRummage</strong> (home and storage inventory),{' '}
               <strong>PetLoo</strong> (shared pet care log) and{' '}
-              <strong>PinParkSpot</strong> (parking reminder), with more apps on
-              the way.
+              <strong>PinParkSpot</strong> (parking reminder), plus dozens of apps
+              and internal business tools built for clients.
             </p>
           </div>
         </section>

@@ -52,7 +52,7 @@ const rules: Rule[] = [
   {
     test: (q) => /\b(apps?|norummage|petloo|pinparkspot|bindertastic|ustor|shipped|store|products?)\b/.test(q),
     reply: {
-      text: "Three apps are live in the stores: NoRummage (home and storage inventory), PetLoo (shared pet care log) and PinParkSpot (find your parked car), with more on the way. Opening Apps.",
+      text: "MyMetrix has built dozens of apps and internal tools for clients, most under the clients’ own names. Its own apps in the stores are NoRummage (home and storage inventory), PetLoo (pet care log) and PinParkSpot (parking reminder). Opening Apps.",
       open: ['build'],
     },
   },
